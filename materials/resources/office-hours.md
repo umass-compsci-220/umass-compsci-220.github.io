@@ -18,7 +18,7 @@ Please do come to office hours for:
 
 | **Time**              | **Staff**                 | **Location**                                          |
 | --------------------- | ------------------------- | ----------------------------------------------------- |
-| 10:00 am - 11:00 am   | Marius Minea              | [Zoom](https://umass-amherst.zoom.us/j/92493044446)   |
+|  9:00 am - 10:00 am   | Marius Minea              | [Zoom](https://umass-amherst.zoom.us/j/92493044446)   |
 | 11:00 am - 12:00 pm   | Albert (AJ) Young         | LGRT T222                                             |
 | 12:00 pm - 1:00 pm    | Chang Zeng                | [Zoom](https://reurl.cc/4YN26L)                       |
 | 1:00 pm - 2:00 pm     | Bella Eringros            | LGRT T222                                             |
