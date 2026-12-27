@@ -5,15 +5,16 @@ sidebar_position: 7
 # Model-View-Controller (MVC)
 
 In this assignment, you will implement a simple but extensible graphical simulation by following the Model-View-Controller pattern.
-This specification is longer and more detailed than for other homework assignments in this course. 
+This specification is longer and more detailed than for other homework assignments in this course.
 
-Refer to [How to Complete this Project](#how-to-complete-this-project) for guidance on how to navigate it and plan 
+Refer to [How to Complete this Project](#how-to-complete-this-project) for guidance on how to navigate it and plan
 your development process.
 
 Please download the [starter files here](https://github.com/umass-compsci-220/public-materials/raw/main/homework/07-mvc.zip).
 
 ## Due Dates
-- Checkpoint due **Wednesday, October 28.** To receive full credit for the checkpoint, your code must have a score of at least 40% on the autograder. 
+
+- Checkpoint due **Wednesday, October 28.** To receive full credit for the checkpoint, your code must have a score of at least 40% on the autograder.
   See [How to Complete this Project](#how-to-complete-this-project) for guidance on how to achieve this.
   - The checkpoint counts as a full homework assignment towards your course grade.
 - Full assignment due **Wednesday, November 11.**
@@ -21,17 +22,19 @@ Please download the [starter files here](https://github.com/umass-compsci-220/pu
 - IMPORTANT: The checkpoint (7a) and full assignment (7b) have **separate submissions.**
 
 ## Learning Objectives
+
 Model-View-Controller is the backbone of graphical user interface (GUI) systems.
 Practically every UI framework, web framework, and game engine follows some version of this pattern, sometimes with modifications to better suit the domain of those kinds of applications.
 
-This assignment aims to help **deepen your understanding of MVC so that you can more quickly understand other applications and frameworks that follow it or implement one of its variations.** 
+This assignment aims to help **deepen your understanding of MVC so that you can more quickly understand other applications and frameworks that follow it or implement one of its variations.**
 
-* Practice setting up Model-View-Controller infrastructure using only built-in TypeScript and browser libraries.
+- Practice setting up Model-View-Controller infrastructure using only built-in TypeScript and browser libraries.
   No 3rd-party libraries are needed.
-* Understand which parts of the MVC pattern are **decoupled** from each other and how that makes it easier to add functionality to or **extend** the program.
-* Part 2 of this assignment will have you take advantage of the extensibility gained by using this pattern.
+- Understand which parts of the MVC pattern are **decoupled** from each other and how that makes it easier to add functionality to or **extend** the program.
+- Part 2 of this assignment will have you take advantage of the extensibility gained by using this pattern.
 
 ## How to Complete this Project
+
 1. Skim the specification and make a list of what the high-level tasks are.
 1. Consider which parts of the system are **decoupled** from others according to the MVC pattern.
    Start to think about which parts can be implemented first and which parts depend on others.
@@ -57,12 +60,15 @@ Below is a GIF of what the simulation should look like once you've implemented a
 
 Note that a significant amount of the MVC architecture has to be in place before you can view the running simulation.
 To build and run the simulation, use the following command:
+
 ```
 npm run bundle && npm run serve
 ```
+
 The `npm run serve` command will print a URL to the screen (`http://localhost:3000` by default). Visit this URL in your browser to run the full simulation.
 
 ## General Design Requirements
+
 Your code must follow all the design requirements stated in this specification.
 This section and its subsections contains general requirements your implementation must follow.
 
@@ -75,7 +81,7 @@ This section and its subsections contains general requirements your implementati
 
 ### The YAGNI Principle (You Aren't Going to Need It)
 
-No design is infinitely extensible. 
+No design is infinitely extensible.
 That is, it's impossible to come up with one design that will let you address all possible future requirements without ever changing the design.
 As it turns out, trying to over-plan and over-design for potential future requirements can result in systems that are harder to understand and harder to maintain.
 
@@ -98,6 +104,7 @@ DO NOT MODIFY the constructor.
 You will add the following public methods.
 You must decide which ones should be marked as `abstract`.
 Other than that decision, you must use these exact signatures.
+
 ```typescript
 // Returns the current location of the simulation object
 getLocation(): Coordinate;
@@ -115,8 +122,9 @@ Any such changes you make must not introduce new preconditions or requirements f
 Agents are a type of simulation object that can move towards a destination and exist in different states.
 
 The `Agent` class has one additional public method, `startMoving`, with the following signature:
+
 ```typescript
-// Sets this agent's velocity to move towards the 
+// Sets this agent's velocity to move towards the
 // specified destination at the given speed.
 startMoving(destination: Coordinate, speed: number);
 ```
@@ -151,7 +159,7 @@ Add a comment just before your `SleepyLobster` class definition explaining the m
 
 ### `agentFactory` Function
 
-Implement the `agentFactory` function. 
+Implement the `agentFactory` function.
 It should creates a `SimpleLobster` when passed the string `"simple_lobster"` as its `type` parameter, and it should also create a `SleepyLobster` when passed the string `"sleepy_lobster"` as its `type` parameter.
 If `type` is any other value, throw an `Error` with the message `"unsupported agent type: " + type`.
 The created lobster should start at the specified initial location.
@@ -181,8 +189,9 @@ The created house should be placed at the specified location.
 
 ## Controller (`main.ts`)
 
-For this assignment, our controller will do very little. 
+For this assignment, our controller will do very little.
 It will:
+
 - Create one house and add it to the simulation
 - Create a few lobsters & set some of them moving towards a destination
 - Create the main simulation view and attach it to the model
@@ -190,7 +199,7 @@ It will:
 
 This version of the controller will not accept any input from the user.
 
-The starter file `main.ts` contains placeholder comments for these tasks. 
+The starter file `main.ts` contains placeholder comments for these tasks.
 Update the file as instructed by those comments.
 
 ## `View` Class Hierarchy
@@ -202,7 +211,7 @@ Update the file as instructed by those comments.
 You will need to add `updateX` methods by which the view(s) can receive updates from the model.
 Your `updateX` methods should only receive the minimum information needed to render the view(s).
 
-**Do not define an interface called `Observer`**. 
+**Do not define an interface called `Observer`**.
 Instead, the `View` abstract base class fills that role.
 This is the difference between the definition of a pattern and its implementation.
 The pattern does not necessarily prescribe specific type definitions.
@@ -234,6 +243,7 @@ Your `Model` implementation should use the "Separate Containers" approach for st
 Refer to the lecture content for more information about this approach.
 
 ### Singleton Pattern vs. Other Approaches
+
 Other MVC-based applications and frameworks use other approaches for managing the central application state and "business logic".
 For example, web applications usually load data from a database or REST API (you'll interact with a REST API in a future assignment), often using a dedicated library, ORM, or SQL queries to interact with those sources.
 
@@ -242,7 +252,9 @@ Some frameworks use a strategy called "dependency injection" to make the model o
 The static `getInstance()` approach we take to implementing our singleton is relatively uncommon in modern applications, but it is also simpler to implement than a full dependency injection system, so it suits our purposes for this assignment well enough.
 
 ## Starter Files
+
 The following starter files can be found in starter.zip:
+
 - `geometry.ts`: Provides a `Coordinate` class and some geometric functions for computing movement. **Do not modify this file.**
 - `movement.ts`: The `Movement` class is used to add basic movement to certain kinds of simulation objects using a "has-a" relationship (i.e., composition). **Do not modify this file.**
 - `assert.ts`: A simple implementation of `assert`. You may find it helpful when interacting with certain data structures that could return an element or `undefined`. The `assert` library that you've seen in other assignments is part of Node. This assignment code will run in a web browser, and Node libraries are not typically available in a browser.
@@ -258,8 +270,9 @@ The following starter files can be found in starter.zip:
 
 ## Sprites
 
-"Sprites" are a way to describe how entities in a game or simulation should be displayed visually. 
+"Sprites" are a way to describe how entities in a game or simulation should be displayed visually.
 For our purposes (see `sprite.ts`), a sprite consists of two things:
+
 1. The ID of an image to render (the three choices in the starter code are "lobsterRegular", "lobsterSleeping", and "simpleHouse").
 1. The "scale" of the image. A value of `1` will render the image at its original size. Smaller values will render a smaller version of the image.
 
@@ -274,6 +287,7 @@ There is no manual grading for the checkpoint.
 ### Full Assignment
 
 Scores for the full submission will consist of the following parts:
+
 - 70%: Automated instructor test suite score
 - 30%: Manual grading of whether the design requirements were followed
 
@@ -283,6 +297,7 @@ The architecture you've designed and implemented in this class is meant to be ex
 Here are some ideas for ways you can turn this simulation into something more sophisticated.
 
 In no particular order:
+
 - Add a way for the user to tell lobsters to start moving again. Use the coupled ViewController approach and some minimal HTML to display the location of each lobster and let the user enter coordinates and direct a lobster to start moving to those coordinates.
 - Add more views. Add a "spotlight" view that focuses on a single lobster as it does whatever it does.
 - Add more agents or structures with different states. Add a view that displays some kind of summary about what states the agents/structures are in.
