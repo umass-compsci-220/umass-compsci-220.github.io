@@ -17,6 +17,6 @@ staff announcing when the tutoring request form is live.
 
 ## Supplemental Instruction
 
-There are review sessions run by a supplemental instructor. If you are enrolled in CS220, you should see a CS220-SI course on Moodle. Locations, times, recordings, and worksheets should all be posted there.
+There are review sessions run by a supplemental instructor. If you are enrolled in CS220, you should see a CS220-SI course on Canvas. Locations, times, recordings, and worksheets should all be posted there.
 
 The SI session are run by the library, independent from the course staff.
